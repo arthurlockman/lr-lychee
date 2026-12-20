@@ -1221,7 +1221,8 @@ function LycheeAPI.updateProtectionPolicy(settings, albumId, policyData)
     return true, nil
 end
 
--- Expose findPhotoByFilename for use by the publish service provider
+-- Expose filename helpers for use by the publish service provider / reconcile
 LycheeAPI.findPhotoByFilename = findPhotoByFilename
+LycheeAPI.normalizeFilename = normalizeFilename
 
 return LycheeAPI

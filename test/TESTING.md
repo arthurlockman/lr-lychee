@@ -200,6 +200,12 @@ Run **before 6.7**, which destroys the set. Test Album A = Sunset, Ocean, Rings.
 | 8.4 | Delete a photo manually in the Lychee UI, then re-publish | **Ocean** in Test Album A | Re-uploaded cleanly, no error dialog |
 | 8.5 | Special characters in filename | **Tromsø** | Covered by 6.3 — upload succeeds and URL is correct |
 | 8.6 | Set gallery_url with a trailing slash, publish | — | URLs correct, no double slash |
+| 8.7 | Album with more than 100 photos: add one new photo and publish | any photo already in a 100+ album | Upload succeeds; log shows `Fetched album page 1/N … N/N`; no "could not find photo ID" error |
+| 8.8 | Two distinct photos share the same Lightroom title (e.g. both titled "Oslo") | two different test images | Both upload and remain in the album with distinct IDs; nothing deleted |
+| 8.9 | Two virtual copies of the same master in one collection | create a virtual copy, publish both | Both published/adopted without a duplicate-ID error and without deleting either; no `UNIQUE constraint failed` |
+| 8.10 | Run **Library → Plug-in Extras → Reconcile Lychee Album** on a healthy album | — | Reports "Everything is in sync", local/remote counts match, 0 mismatches/duplicates/missing/orphans |
+| 8.11 | Same-name remote copies with different checksums | manually upload two copies of a file, edit metadata on one and upload | Reconcile reports them as ambiguous same-name copies and does **not** delete either |
+| 8.12 | Select a non-Lychee published collection and run Reconcile | — | Reports that the collection belongs to a different publish service; no changes |
 
 ---
 
@@ -263,3 +269,6 @@ afterwards.
 - [ ] Removing a photo in LR removes it from that Lychee album (9.1)
 - [ ] Deleting a collection removes its Lychee album (9.2), and "leave photos" keeps it (9.3)
 - [ ] Special characters in filename (6.3 / 8.5)
+- [ ] Album over 100 photos finds newly uploaded photo (8.7)
+- [ ] Same-title and virtual-copy photos both publish, nothing deleted (8.8, 8.9)
+- [ ] Reconcile reports in-sync on healthy album and does not delete ambiguous copies (8.10, 8.11)
